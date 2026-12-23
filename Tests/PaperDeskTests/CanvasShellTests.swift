@@ -78,7 +78,7 @@ final class CanvasShellTests: XCTestCase {
         shell.view.layoutSubtreeIfNeeded()
         XCTAssertEqual(shell.dashboardController.selectedSection, .canvas)
         XCTAssertTrue(HomeSection.allCases.contains(.canvas))
-        XCTAssertEqual(ToolCatalog.all.count, 28)
+        XCTAssertEqual(ToolCatalog.all.count, 29)
         shell.dashboardController.select(.home)
         XCTAssertEqual(shell.dashboardController.selectedSection, .home)
         XCTAssertTrue(shell.dashboardController.homeOpenButtonHasAction)

@@ -30,6 +30,14 @@ enum ToolIconSkin: String, CaseIterable {
             let directory = resourceRoot.appendingPathComponent(skin == .classic ? "ToolIcons" : "ToolSkins/art-minimal")
             var entries: [String: NSImage] = [:]
             for id in ids {
+                if id == "unprotect" {
+                    let classic = skin == .classic
+                    let symbol = classic ? "lock.open" : "lock.open.fill"
+                    let palette: [NSColor] = classic ? [.systemTeal] : [.systemYellow, .systemBlue]
+                    entries[id] = NSImage(systemSymbolName: symbol, accessibilityDescription: "一键解除加密")?
+                        .withSymbolConfiguration(.init(paletteColors: palette))
+                    continue
+                }
                 let url = directory.appendingPathComponent(id + ".png")
                 guard let data = try? Data(contentsOf: url),
                       let bitmap = NSBitmapImageRep(data: data), bitmap.pixelsWide > 0,

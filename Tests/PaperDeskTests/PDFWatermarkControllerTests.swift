@@ -27,7 +27,7 @@ import PDFKit
         PDFWatermarkDependencies(confirm: { _, _ in confirm }, notify: { _, _ in }, progress: { _, _, _ in {} })
     }
     func testWatermarkDoesNotAddACardOrKeepTheRejectedPreviewPanel() {
-        XCTAssertNil(ToolCatalog.descriptor(id: "remove-watermark")); XCTAssertEqual(ToolCatalog.all.count, 28)
+        XCTAssertNil(ToolCatalog.descriptor(id: "remove-watermark")); XCTAssertEqual(ToolCatalog.all.count, 29)
         XCTAssertNil(NSClassFromString("PaperDesk.PDFWatermarkPanel"))
     }
     func testNoCandidatesOnlyNotifiesAndNeverConfirmsOrRemoves() async throws {

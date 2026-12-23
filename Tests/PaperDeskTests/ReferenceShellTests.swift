@@ -5,13 +5,13 @@ import XCTest
 
 final class ReferenceShellTests: XCTestCase {
     func testCatalogMatchesReferenceExactly() {
-        XCTAssertEqual(ToolCatalog.all.count, 28)
-        XCTAssertEqual(Set(ToolCatalog.all.map(\.id)).count, 28)
-        XCTAssertEqual(ToolGroup.allCases.map { group in ToolCatalog.all.filter { $0.group == group }.count }, [6, 6, 8, 4, 4])
+        XCTAssertEqual(ToolCatalog.all.count, 29)
+        XCTAssertEqual(Set(ToolCatalog.all.map(\.id)).count, 29)
+        XCTAssertEqual(ToolGroup.allCases.map { group in ToolCatalog.all.filter { $0.group == group }.count }, [6, 6, 9, 4, 4])
         XCTAssertEqual(ToolCatalog.all.map(\.title), [
             "批注", "编辑", "签署 PDF", "填写表单", "评论 PDF", "页面重设大小",
             "识别文本", "管理页面", "压缩 PDF", "合并 PDF", "对比 PDF", "页码",
-            "PDF Copilot", "空白 PDF", "度量", "设置密码", "翻译 PDF", "隐藏 PDF 内容", "红线", "绘图",
+            "PDF Copilot", "空白 PDF", "度量", "设置密码", "一键解除加密", "翻译 PDF", "隐藏 PDF 内容", "红线", "绘图",
             "图片转 PDF", "Word 转 PDF", "表转 PDF", "其他文件转 PDF",
             "PDF 转 Word", "PDF 转图片", "PDF 转 Excel", "PDF 转 PowerPoint"
         ])
@@ -185,7 +185,7 @@ final class ReferenceShellTests: XCTestCase {
             dashboard.view.frame = NSRect(x: 0, y: 0, width: width, height: 780)
             dashboard.select(.tools)
             dashboard.view.layoutSubtreeIfNeeded()
-            XCTAssertEqual(dashboard.toolCardFrames.count, 28)
+            XCTAssertEqual(dashboard.toolCardFrames.count, 29)
             XCTAssertLessThanOrEqual(dashboard.contentColumnFrame.width, 880.5)
             for frame in dashboard.toolCardFrames {
                 XCTAssertEqual(frame.width, 136, accuracy: 0.5)
@@ -203,7 +203,7 @@ final class ReferenceShellTests: XCTestCase {
         let dashboard = shell.dashboardController; _ = dashboard.view
         dashboard.view.frame = NSRect(x: 0, y: 0, width: 1280, height: 820)
         dashboard.select(.tools); dashboard.view.layoutSubtreeIfNeeded()
-        XCTAssertEqual(dashboard.toolCardIconCount, 28)
+        XCTAssertEqual(dashboard.toolCardIconCount, 29)
     }
 
     @MainActor func testShellRoutesCommandsAndRetainsGeneratedDocumentSelection() throws {

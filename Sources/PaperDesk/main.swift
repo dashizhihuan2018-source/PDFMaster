@@ -851,6 +851,7 @@ final class WorkbenchController: NSViewController, NSTextFieldDelegate, NSSearch
         case "delete-page": deleteCurrentPage()
         case "save": saveDocument()
         case "password": savePasswordProtectedCopy()
+        case "unprotect": PDFCopyPanel.present(from: view.window, current: self)
         case "export-text": exportPlainText()
         default: setInteractionStatus("暂不支持此工具，文档未修改")
         }
@@ -2021,6 +2022,9 @@ private final class DocumentCommandMenuItem: NSMenuItem { var documentAction: Se
             ("提取页面…", #selector(WorkbenchController.extractPages), ""),
             ("打印…", #selector(WorkbenchController.printDocument), "p")
         ], to: fileMenu)
+        let unprotect = NSMenuItem(title: "一键解除加密…", action: #selector(unprotectPDF), keyEquivalent: "")
+        unprotect.target = self
+        fileMenu.insertItem(unprotect, at: fileMenu.indexOfItem(withTitle: "存储密码保护副本…") + 1)
         fileItem.submenu = fileMenu; main.addItem(fileItem)
         let newTab = NSMenuItem(title: "新标签", action: #selector(newTabAction), keyEquivalent: "t"); newTab.target = self
         fileMenu.addItem(newTab)
@@ -2123,6 +2127,9 @@ private final class DocumentCommandMenuItem: NSMenuItem { var documentAction: Se
             if item.menu == nil { main.addItem(item) }
         }
     }
+    @objc private func unprotectPDF() {
+        PDFCopyPanel.present(from: window, current: controller.activeWorkbench)
+    }
     @objc private func newWindowAction() { _ = newWindow(makeKey: true) }
     @objc private func newTabAction() { controller.showHome() }
     @objc private func closeTabAction() {
@@ -2191,6 +2198,9 @@ private final class DocumentCommandMenuItem: NSMenuItem { var documentAction: Se
         else { _ = controller.routeDocumentCommand(action, sender: item) }
     }
     func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        if item.action == #selector(unprotectPDF) {
+            return NSApp.modalWindow == nil && window != nil && window.attachedSheet == nil && controller.activeWorkbench?.isLocalToolRunning != true
+        }
         if item.action == #selector(newWindowAction) { return NSApp.modalWindow == nil }
         if item.action == #selector(moveCurrentTabToNewWindowAction) {
             return NSApp.modalWindow == nil && controller.activeWorkbench != nil

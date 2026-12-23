@@ -38,6 +38,7 @@ enum ToolCatalog {
         tool("blank", "空白 PDF", .toolbox, "doc.badge.plus", .systemBlue, .available),
         tool("measure", "度量", .toolbox, "ruler", .systemOrange, .unavailable),
         tool("password", "设置密码", .toolbox, "lock", .systemGreen, .partial),
+        tool("unprotect", "一键解除加密", .toolbox, "lock.open", .systemTeal, .partial),
         tool("translate", "翻译 PDF", .toolbox, "character.book.closed", .systemIndigo, .unavailable),
         tool("redact", "隐藏 PDF 内容", .toolbox, "eye.slash", .systemRed, .partial),
         tool("redline", "红线", .toolbox, "line.diagonal", .systemRed, .unavailable),

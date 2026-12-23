@@ -282,7 +282,7 @@ public final class OrganizeEngine {
         guard process.terminationStatus == 0 else { throw OrganizeError.processFailed(String(decoding: data.prefix(4000), as: UTF8.self)) }
         return data
     }
-    private func inspect(_ input: URL, job: URL, assembly: Bool, cancelled: () -> Bool = { false }) throws -> [String: Any] {
+    func inspect(_ input: URL, job: URL, assembly: Bool, cancelled: () -> Bool = { false }) throws -> [String: Any] {
         let data = try run(["--json", "--json-key=encrypt", "--json-key=qpdf", "--json-key=pages", "--json-stream-data=none", input.path], job: job, cancelled: cancelled)
         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any], let encryption = json["encrypt"] as? [String: Any], let encrypted = encryption["encrypted"] as? Bool else { throw OrganizeError.invalidInput }
         if encrypted { throw OrganizeError.encrypted }

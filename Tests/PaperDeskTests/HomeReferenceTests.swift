@@ -47,7 +47,7 @@ import XCTest
         XCTAssertTrue(dashboard.homeAllToolsButtonIsBorderless)
         dashboard.activateAllToolsForTesting()
         XCTAssertEqual(dashboard.selectedSection, .tools)
-        XCTAssertEqual(dashboard.toolCardFrames.count, 28)
+        XCTAssertEqual(dashboard.toolCardFrames.count, 29)
     }
 
     func testHomeNavigationUsesOwnPDFBrandAndCustomizesWithPill() throws {

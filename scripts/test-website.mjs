@@ -13,8 +13,8 @@ test('layout UI release states measured scope and visual acceptance limits', () 
   const report = readFileSync(new URL('LAYOUT-UI-V0.1.28.md', root), 'utf8');
   for (const phrase of ['28点按钮', '1点蓝色轮廓', '240点', '886', '884通过', '2项私人样本跳过', '逐像素一致', 'VoiceOver']) assert.ok(report.includes(phrase), phrase);
   const release = JSON.parse(readFileSync(new URL('release.json', root), 'utf8'));
-  assert.equal(release.version, 'V0.1.36');
-  assert.equal(release.build, 58);
+  assert.equal(release.version, 'V0.1.37');
+  assert.equal(release.build, 59);
 });
 test('layout sidebar guide preserves real scrolling and states split limits', () => {
   const report = readFileSync(new URL('LAYOUT-SIDEBAR-V0.1.27.md', root), 'utf8');
@@ -64,22 +64,22 @@ test('first installation is actionable without globally disabling macOS protecti
   assert.ok(guide.includes('id="install"'));
   for (const phrase of ['隐私与安全性', '仍要打开', '可信来源', '未遭篡改', '已损坏', '将损坏', '系统管理员', '另一台 Mac', 'shasum -a 256']) assert.ok(guide.includes(phrase), phrase);
   assert.ok(guide.includes('https://support.apple.com/zh-cn/102445'));
-  assert.ok(guide.includes('a85a0219799b72e538e24fc36e793b8bb52af59cd7742c18614a0b05873f79c7'));
+  assert.ok(guide.includes('ffd74db0235a59cef54f1e1225f58674667501ad1076b3ff67d018ca184bb3f2'));
   assert.ok(!/spctl\s+--(?:master-disable|global-disable)|xattr\s+-[a-z]*d|sudo\s/.test(html + guide));
 });
 test('homepage pins the verified public installer and labels limitations', () => {
   if (!existsSync(new URL('index.html', root))) return assert.fail('missing download homepage');
   const html = readFileSync(new URL('index.html', root), 'utf8');
   const release = JSON.parse(readFileSync(new URL('release.json', root), 'utf8'));
-  assert.equal(release.version, 'V0.1.36');
-  assert.equal(release.build, 58);
-  assert.equal(release.sha256, 'a85a0219799b72e538e24fc36e793b8bb52af59cd7742c18614a0b05873f79c7');
+  assert.equal(release.version, 'V0.1.37');
+  assert.equal(release.build, 59);
+  assert.equal(release.sha256, 'ffd74db0235a59cef54f1e1225f58674667501ad1076b3ff67d018ca184bb3f2');
   assert.ok(html.includes(release.download));
   assert.ok(html.includes(release.checksum));
   assert.ok(html.includes('未获 Apple 公证'));
   assert.ok(html.includes('Python'));
   assert.ok(html.includes('对应项目源码已公开'));
-  assert.equal(release.sourceVersion, 'V0.1.36/build58');
+  assert.equal(release.sourceVersion, 'V0.1.37/build59');
   assert.equal(release.selfContainedContentEditing, true);
   assert.ok(html.includes('不再依赖外置 Python'));
   assert.ok(html.includes('不会上传'));
@@ -108,8 +108,19 @@ test('all local page and resource links resolve, including cross-page anchors', 
       }
     }
     if (page !== 'index.html') {
-      assert.ok(html.includes('V0.1.36 / build58'));
+      assert.ok(html.includes('V0.1.37 / build59'));
       assert.ok(!html.includes('尚未发布') && !html.includes('待发布预览'));
     }
   }
+});
+
+test('authorized copies and the full release source are discoverable', () => {
+  const page = name => readFileSync(new URL(name, root), 'utf8');
+  const release = JSON.parse(page('release.json'));
+  for (const name of ['index.html', 'guide.html', 'features.html']) {
+    assert.ok(page(name).includes('一键解除加密'));
+  }
+  assert.ok(page('index.html').includes(release.sourceDownload));
+  assert.ok(page('index.html').includes(release.sourceChecksum));
+  assert.ok(page('guide.html').includes('所有者密码'));
 });

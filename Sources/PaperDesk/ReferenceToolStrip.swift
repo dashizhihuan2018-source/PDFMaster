@@ -44,7 +44,12 @@ enum ReferenceToolStrip {
         case .signature:
             return [.init(id: "signature", title: "签名", symbol: "signature", showsTitle: true), .init(id: "text", title: "文字", symbol: "textformat", showsTitle: true)]
         case .export:
-            return [.init(id: "save", title: "存储副本", symbol: "square.and.arrow.down", showsTitle: true), .init(id: "password", title: "密码保护", symbol: "lock", showsTitle: true), .init(id: "export-text", title: "纯文本", symbol: "doc.text", showsTitle: true)]
+            return [
+                .init(id: "save", title: "存储副本", symbol: "square.and.arrow.down", showsTitle: true),
+                .init(id: "password", title: "密码保护", symbol: "lock", showsTitle: true),
+                .init(id: "unprotect", title: "一键解除加密", symbol: "lock.open", showsTitle: true),
+                .init(id: "export-text", title: "纯文本", symbol: "doc.text", showsTitle: true)
+            ]
         }
     }
 }

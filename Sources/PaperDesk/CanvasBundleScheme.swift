@@ -8,7 +8,11 @@ final class CanvasBundleScheme: NSObject, WKURLSchemeHandler {
     static var resourceRoot: URL {
         let packaged = Bundle.main.resourceURL?.appendingPathComponent("CanvasWeb", isDirectory: true)
         if let packaged, FileManager.default.fileExists(atPath: packaged.appendingPathComponent("index.html").path) { return packaged }
+        #if DEBUG
         return URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/CanvasWeb", isDirectory: true)
+        #else
+        return packaged ?? Bundle.main.bundleURL.appendingPathComponent("Contents/Resources/CanvasWeb", isDirectory: true)
+        #endif
     }
     init(root: URL = CanvasBundleScheme.resourceRoot) { self.root = root.resolvingSymlinksInPath().standardizedFileURL }
     func asset(for url: URL) -> URL? {

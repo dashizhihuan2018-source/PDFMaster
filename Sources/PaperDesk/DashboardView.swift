@@ -249,8 +249,11 @@ final class DashboardViewController: NSViewController {
     }
     private static func brandIcon() -> NSImage? {
         if let cached = NSImage(named: "PDFMasterBrand") { return cached }
+        var urls = [Bundle.main.resourceURL?.appendingPathComponent("PDFMaster.icns")].compactMap { $0 }
+        #if DEBUG
         let developmentURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/PDFMaster.icns")
-        let urls = [Bundle.main.resourceURL?.appendingPathComponent("PDFMaster.icns"), developmentURL].compactMap { $0 }
+        urls.append(developmentURL)
+        #endif
         guard let image = urls.lazy.compactMap({ NSImage(contentsOf: $0) }).first else { return nil }
         image.isTemplate = false; image.setName("PDFMasterBrand"); return image
     }

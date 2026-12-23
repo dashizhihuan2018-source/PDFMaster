@@ -31,6 +31,12 @@ stage="$(mktemp -d "$root/dist/bundle.XXXXXX")"
 app="$stage/PDF Master.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 install -m 755 "$bin_dir/PaperDesk" "$app/Contents/MacOS/PaperDesk"
+# Avoid shipping debug object paths from the developer machine.
+strip -S "$app/Contents/MacOS/PaperDesk"
+if LC_ALL=C grep -aqE '/Users/|/private/var/folders/' "$app/Contents/MacOS/PaperDesk"; then
+  echo 'Local build paths detected in the release executable.' >&2
+  exit 65
+fi
 install -m 644 "$root/Resources/Info.plist" "$app/Contents/Info.plist"
 install -m 644 "$root/Resources/PDFMaster.icns" "$app/Contents/Resources/PDFMaster.icns"
 bash "$root/scripts/package-local-resources.sh" "$app" "${resource_options[@]}"

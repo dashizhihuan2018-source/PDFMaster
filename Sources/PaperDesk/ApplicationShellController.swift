@@ -537,6 +537,7 @@ final class ApplicationShellController: NSViewController {
 
     @discardableResult func dispatch(toolID: String, openProvider: () -> URL?) -> Bool {
         guard let descriptor = ToolCatalog.descriptor(id: toolID), descriptor.availability != .unavailable else { return false }
+        if toolID == "unprotect" { return PDFCopyPanel.present(from: view.window, current: activeWorkbench) }
         if toolID == "blank" { _ = createBlankDocument(); return true }
         if toolID == "image-to-pdf" { return startImageImport() }
         if activeTabID == nil, let lastActiveTabID, documentTabs.contains(where: { $0.id == lastActiveTabID }) { activate(tabID: lastActiveTabID) }
@@ -628,9 +629,12 @@ final class ApplicationShellController: NSViewController {
 enum HomeBrandIcon {
     static func image() -> NSImage? {
         if let url = Bundle.main.resourceURL?.appendingPathComponent("PDFMaster.icns"), let image = NSImage(contentsOf: url) { return image }
+        #if DEBUG
         // Unit tests and swift run have no app resource bundle.
         let source = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/PDFMaster.icns")
-        return NSImage(contentsOf: source) ?? NSImage(systemSymbolName: "doc.fill", accessibilityDescription: "PDF Master")
+        if let image = NSImage(contentsOf: source) { return image }
+        #endif
+        return NSImage(systemSymbolName: "doc.fill", accessibilityDescription: "PDF Master")
     }
 }
 private final class ChromeTabButton: NSButton {
